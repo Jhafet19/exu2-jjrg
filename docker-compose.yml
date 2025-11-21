@@ -1,0 +1,32 @@
+#AQUI SE CONFIGURAN LOS CONTENEDORES
+services:
+
+  frontend:
+    image: calculator:v1.0.1
+    build:
+      context: ./cliente
+      args:
+        API_HOST: localhost
+        API_PORT: 8081
+        API_BASE: /test
+    container_name: exu2-calculadora
+    ports:
+      - "80:80"
+    networks:
+      - exu2-jjrg-net
+
+  backend:
+    image: operations:v1.0.1
+    build:
+      context: ./Servidor
+    container_name: exu2-operaciones
+    environment:
+      SERVER_PORT: 8081
+    ports:
+      - "8081:8081"
+    networks:
+      - exu2-jjrg-net
+
+networks:
+  exu2-jjrg-net:
+    external: true
